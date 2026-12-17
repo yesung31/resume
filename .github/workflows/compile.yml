@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Detect root TeX file and compiler
         id: detect
@@ -41,7 +41,7 @@ jobs:
           fi
 
       - name: Compile LaTeX to PDF
-        uses: xu-cheng/latex-action@v3
+        uses: xu-cheng/latex-action@v4
         with:
           root_file: ${{ steps.detect.outputs.root_file }}
           latexmk_use_xelatex: ${{ steps.detect.outputs.use_xelatex }}
@@ -56,7 +56,7 @@ jobs:
           mv "$PDF_NAME" cv_yesung.pdf
 
       - name: Publish to Latest Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: latest
           name: Latest Resume
@@ -85,7 +85,7 @@ jobs:
           EOF
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: _site
 
@@ -98,4 +98,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
